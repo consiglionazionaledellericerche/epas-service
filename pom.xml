@@ -5,12 +5,12 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.7</version>
+		<version>3.5.16</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>it.cnr.iit</groupId>
 	<artifactId>epas-service</artifactId>
-	<version>0.8.0</version>
+	<version>0.9.0</version>
 	<name>epas-service</name>
 	<description>Personnel Attendance System</description>
 	<properties>
@@ -18,13 +18,12 @@
 		<org.mapstruct.version>1.6.3</org.mapstruct.version>
 		<guava.version>33.4.8-jre</guava.version>
 		<drools.version>9.44.0.Final</drools.version>
-		<lombok.version>1.18.38</lombok.version>
+		<lombok.version>1.18.48</lombok.version>
 		<dbunit.version>2.8.0</dbunit.version>
 		<springdoc.openapi.webmvc-ui.version>2.8.9</springdoc.openapi.webmvc-ui.version>
-		<springdoc.openapi.security.version>1.8.0</springdoc.openapi.security.version>
 		<jib.maven-plugin.version>3.4.5</jib.maven-plugin.version>
 		<joda-time.version>2.14.0</joda-time.version>
-		<querydsl.version>5.1.0</querydsl.version>
+		<openfeign-querydsl.version>7.8.2</openfeign-querydsl.version>
 	</properties>
 	<profiles>
 		<profile>
@@ -33,6 +32,17 @@
 		</profile>
 		<profile><id>prod</id></profile>
 	</profiles>
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>io.github.openfeign.querydsl</groupId>
+				<artifactId>querydsl-bom</artifactId>
+				<version>${openfeign-querydsl.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -120,26 +130,23 @@
 			<groupId>jakarta.validation</groupId>
 			<artifactId>jakarta.validation-api</artifactId>
 		</dependency>
-		<!-- QueryDsl -->
 		<dependency>
-			<groupId>com.querydsl</groupId>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+		</dependency>
+		<!-- QueryDsl: fork mantenuto da OpenFeign, compatibile con Hibernate 6/7 e jakarta.inject.
+		     Versioni gestite da querydsl-bom (vedi dependencyManagement). -->
+		<dependency>
+			<groupId>io.github.openfeign.querydsl</groupId>
 			<artifactId>querydsl-apt</artifactId>
-			<version>${querydsl.version}</version>
-			<classifier>jakarta</classifier>
+			<classifier>jpa</classifier>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.querydsl</groupId>
+			<groupId>io.github.openfeign.querydsl</groupId>
 			<artifactId>querydsl-jpa</artifactId>
-			<version>${querydsl.version}</version>
-			<classifier>jakarta</classifier>
 		</dependency>
 		<!-- Fine QueryDsl -->
-		<dependency>
-			<groupId>com.google.inject.extensions</groupId>
-			<artifactId>guice-assistedinject</artifactId>
-			<version>5.1.0</version>
-		</dependency>
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-email</artifactId>
@@ -180,11 +187,6 @@
 			<version>${springdoc.openapi.webmvc-ui.version}</version>
 		</dependency>
 		<dependency>
-			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-security</artifactId>
-			<version>${springdoc.openapi.security.version}</version>
-		</dependency>
-		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
@@ -195,20 +197,10 @@
 			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>junit</groupId>
-			<artifactId>junit</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
 			<groupId>org.dbunit</groupId>
 			<artifactId>dbunit</artifactId>
 			<version>${dbunit.version}</version>
 			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.jadira.usertype</groupId>
-			<artifactId>usertype.core</artifactId>
-			<version>6.0.1.GA</version>
 		</dependency>
 	</dependencies>
 
@@ -217,6 +209,15 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<!-- Genera META-INF/build-info.properties: la versione esposta
+						     (es. documentazione OpenAPI) è quella del pom -->
+						<goals>
+							<goal>build-info</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

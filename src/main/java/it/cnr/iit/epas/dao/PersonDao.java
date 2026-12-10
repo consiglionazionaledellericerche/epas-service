@@ -27,6 +27,7 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Projections;
 import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.JPQLQuery;
+import com.querydsl.jpa.JPQLSubQuery;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.dao.filter.QFilters;
 import it.cnr.iit.epas.helpers.jpa.ModelQuery;
@@ -61,6 +62,7 @@ import it.cnr.iit.epas.models.flows.QGroup;
 import it.cnr.iit.epas.repo.PersonRepository;
 import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -68,7 +70,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import javax.inject.Inject;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
@@ -1082,21 +1083,21 @@ public class PersonDao extends DaoBase<Person> {
     trAutoCertificationEnabledCondition.and(config.epasParam.eq(EpasParam.TR_AUTOCERTIFICATION)
         .and(config.fieldValue.eq("true")).and(person.qualification.qualification.gt(3)));
 
-    final JPQLQuery<Long> personSendEmailTrue = JPAExpressions.selectFrom(person)
+    final JPQLSubQuery<Long> personSendEmailTrue = JPAExpressions.selectFrom(person)
         .leftJoin(person.contracts, contract)
         .leftJoin(person.office, office)
         .leftJoin(office.configurations, config)
         .where(baseCondition, sendEmailCondition)
         .select(person.id);
 
-    final JPQLQuery<Long> personAutocertDisabled = JPAExpressions.selectFrom(person)
+    final JPQLSubQuery<Long> personAutocertDisabled = JPAExpressions.selectFrom(person)
         .leftJoin(person.contracts, contract)
         .leftJoin(person.office, office)
         .leftJoin(office.configurations, config)
         .where(baseCondition, trAutoCertificationDisabledCondition)
         .select(person.id);
 
-    final JPQLQuery<Long> autocertEnabledOnlyTecnicians = JPAExpressions.selectFrom(person)
+    final JPQLSubQuery<Long> autocertEnabledOnlyTecnicians = JPAExpressions.selectFrom(person)
         .leftJoin(person.contracts, contract)
         .leftJoin(person.office, office)
         .leftJoin(office.configurations, config)
@@ -1150,14 +1151,14 @@ public class PersonDao extends DaoBase<Person> {
     trAutoCertificationEnabledCondition.and(config.epasParam.eq(EpasParam.TR_AUTOCERTIFICATION)
         .and(config.fieldValue.eq("true")).and(person.qualification.qualification.loe(3)));
 
-    final JPQLQuery<Long> personSendEmailTrue = JPAExpressions.selectFrom(person)
+    final JPQLSubQuery<Long> personSendEmailTrue = JPAExpressions.selectFrom(person)
         .leftJoin(person.contracts, contract)
         .leftJoin(person.office, office)
         .leftJoin(office.configurations, config)
         .where(baseCondition, sendEmailCondition)
         .select(person.id);
 
-    final JPQLQuery<Long> trAutocertEnabled = JPAExpressions.selectFrom(person)
+    final JPQLSubQuery<Long> trAutocertEnabled = JPAExpressions.selectFrom(person)
         .leftJoin(person.contracts, contract)
         .leftJoin(person.office, office)
         .leftJoin(office.configurations, config)

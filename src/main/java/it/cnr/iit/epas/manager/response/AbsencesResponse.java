@@ -19,7 +19,6 @@ package it.cnr.iit.epas.manager.response;
 
 import com.fasterxml.jackson.annotation.JsonFilter;
 import com.google.common.base.Function;
-import it.cnr.iit.epas.helpers.rest.JacksonModule;
 import it.cnr.iit.epas.models.absences.Absence;
 import java.time.LocalDate;
 import lombok.Getter;
@@ -28,8 +27,13 @@ import lombok.Setter;
 /**
  * DTO per contenere le informazioni relative all'esito di un inserimento di assenza. 
  */
-@JsonFilter(JacksonModule.FILTER)
+@JsonFilter(AbsencesResponse.FILTER)
 public class AbsencesResponse {
+
+  /**
+   * Id del filtro Jackson applicato a questa classe.
+   */
+  public static final String FILTER = "filter";
 
   public static final String CODICE_FERIE_GIA_PRESENTE =
       "Il codice di assenza é già presente in almeno uno dei giorni in cui lo si voleva inserire";

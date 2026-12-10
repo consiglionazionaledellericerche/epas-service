@@ -21,7 +21,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.querydsl.jpa.JPAExpressions;
-import com.querydsl.jpa.JPQLQuery;
+import com.querydsl.jpa.JPQLSubQuery;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.Office;
 import it.cnr.iit.epas.models.QBadgeReader;
@@ -31,12 +31,12 @@ import it.cnr.iit.epas.models.QUsersRolesOffices;
 import it.cnr.iit.epas.models.Role;
 import it.cnr.iit.epas.models.User;
 import it.cnr.iit.epas.models.UsersRolesOffices;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import javax.inject.Inject;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
@@ -131,7 +131,7 @@ public class UsersRolesOfficesDao extends DaoBase<UsersRolesOffices> {
         Role.PERSONNEL_ADMIN, Role.PERSONNEL_ADMIN_MINI, Role.TECHNICAL_ADMIN);
 
     final QRole role = QRole.role;
-    JPQLQuery<Role> roles = JPAExpressions.selectFrom(role).where(role.name.in(rolesName));
+    JPQLSubQuery<Role> roles = JPAExpressions.selectFrom(role).where(role.name.in(rolesName));
 
     List<UsersRolesOffices> uroList = getQueryFactory().selectFrom(uro)
         .leftJoin(uro.user, user).fetchJoin()

@@ -27,11 +27,7 @@ import java.io.Serializable;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import org.hibernate.annotations.TypeDef;
-import org.hibernate.annotations.TypeDefs;
 import org.hibernate.envers.NotAudited;
-import org.jadira.usertype.dateandtime.joda.PersistentYearMonthAsString;
-import org.joda.time.YearMonth;
 
 
 /**
@@ -43,8 +39,6 @@ import org.joda.time.YearMonth;
 @Getter
 @Setter
 @MappedSuperclass
-@TypeDefs(@TypeDef(name = "YearMonth", defaultForType = YearMonth.class, 
-    typeClass = PersistentYearMonthAsString.class))
 public abstract class BaseEntity implements Serializable {
 
   private static final long serialVersionUID = 4849404810311166199L;

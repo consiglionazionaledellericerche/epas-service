@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-10
+### Changed
+ - Preparazione alla migrazione a Spring Boot 4: sostituito javax.inject con jakarta.inject,
+   aggiornamento a Spring Boot 3.5.16 e Lombok 1.18.48, rimosse dipendenze non più usate
+   (jadira usertype, springdoc-openapi-security, junit 4, guice)
+ - Migrazione a QueryDSL OpenFeign 7.8.2, compatibile con Hibernate 6 e 7
+ - Uguaglianza delle entity basata solo sull'id anche per quelle che usano Lombok
+ - La versione esposta nella documentazione OpenAPI è presa dalla build (pom.xml),
+   rimosso il file VERSION
+
+### Fixed
+ - Corrette le query con transform/groupBy che fallivano con NoSuchMethodError
+   (es. tipi di assenza nel mese, conteggio buoni pasto maturati)
+
+## [0.8.1] - 2025-12-01
+### Changed
+ - Rimossa la dipendenza da flyway non utilizzata
+
 ## [0.8.0] - 2025-11-19
 ## Added
   - Aggiunto EpasParam.HANDLE_OVERTIME per ripristinare deserializzazione parametri

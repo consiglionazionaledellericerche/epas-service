@@ -51,8 +51,6 @@ import java.util.Optional;
 import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.LazyCollection;
-import org.hibernate.annotations.LazyCollectionOption;
 import org.hibernate.envers.Audited;
 
 /**
@@ -116,7 +114,6 @@ public class AbsenceType extends BaseEntity {
   private JustifiedType replacingType;
 
   @OneToMany(mappedBy = "absenceType")
-  @LazyCollection(LazyCollectionOption.EXTRA)
   private Set<Absence> absences = Sets.newHashSet();
 
   @ManyToMany(mappedBy = "takenCodes")

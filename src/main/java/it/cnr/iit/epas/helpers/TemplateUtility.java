@@ -83,6 +83,7 @@ import it.cnr.iit.epas.models.flows.enumerate.CompetenceRequestType;
 import it.cnr.iit.epas.security.SecureUtils;
 import it.cnr.iit.epas.utils.DateUtility;
 //import manager.attestati.service.AttestatiApis;
+import jakarta.inject.Inject;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 //import play.Play;
@@ -91,7 +92,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import javax.inject.Inject;
 import org.springframework.stereotype.Component;
 
 /**

@@ -20,9 +20,9 @@ package it.cnr.iit.epas.dao.common;
 import com.querydsl.jpa.JPQLQueryFactory;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import it.cnr.iit.epas.models.base.BaseEntity;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
-import javax.inject.Inject;
 import org.springframework.beans.factory.ObjectProvider;
 
 

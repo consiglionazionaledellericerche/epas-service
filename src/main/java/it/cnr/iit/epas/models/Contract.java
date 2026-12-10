@@ -61,7 +61,9 @@ import org.hibernate.envers.NotAudited;
  * Contratto di un dipendente.
  */
 @Data
-@EqualsAndHashCode(callSuper = true)
+// Uguaglianza delegata a BaseEntity (id): non attraversa le relazioni JPA, che
+// QueryDSL 7 invocherebbe deduplicando i risultati dei fetchJoin.
+@EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 @Entity
 @Table(name = "contracts")
 @Audited
