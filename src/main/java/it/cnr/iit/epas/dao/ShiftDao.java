@@ -222,7 +222,7 @@ public class ShiftDao extends DaoBase<PersonShift> {
     final QPersonShift ps = QPersonShift.personShift;
     final QPerson person = QPerson.person;
     return getQueryFactory().select(ps).from(person)
-        .leftJoin(person.personShifts, ps).fetchAll()
+        .leftJoin(person.personShifts, ps)
         .where(person.office.eq(office)
             .and(ps.beginDate.loe(date).andAnyOf(ps.endDate.isNull(), ps.endDate.goe(date)))
             .and(person.eq(ps.person).and(ps.disabled.eq(false)))).fetch();

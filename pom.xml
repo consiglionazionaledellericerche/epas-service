@@ -23,7 +23,7 @@
 		<springdoc.openapi.webmvc-ui.version>2.8.9</springdoc.openapi.webmvc-ui.version>
 		<jib.maven-plugin.version>3.4.5</jib.maven-plugin.version>
 		<joda-time.version>2.14.0</joda-time.version>
-		<querydsl.version>5.1.0</querydsl.version>
+		<openfeign-querydsl.version>7.8.2</openfeign-querydsl.version>
 	</properties>
 	<profiles>
 		<profile>
@@ -32,6 +32,17 @@
 		</profile>
 		<profile><id>prod</id></profile>
 	</profiles>
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>io.github.openfeign.querydsl</groupId>
+				<artifactId>querydsl-bom</artifactId>
+				<version>${openfeign-querydsl.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -123,26 +134,19 @@
 			<groupId>jakarta.inject</groupId>
 			<artifactId>jakarta.inject-api</artifactId>
 		</dependency>
-		<!-- QueryDsl -->
+		<!-- QueryDsl: fork mantenuto da OpenFeign, compatibile con Hibernate 6/7 e jakarta.inject.
+		     Versioni gestite da querydsl-bom (vedi dependencyManagement). -->
 		<dependency>
-			<groupId>com.querydsl</groupId>
+			<groupId>io.github.openfeign.querydsl</groupId>
 			<artifactId>querydsl-apt</artifactId>
-			<version>${querydsl.version}</version>
-			<classifier>jakarta</classifier>
+			<classifier>jpa</classifier>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.querydsl</groupId>
+			<groupId>io.github.openfeign.querydsl</groupId>
 			<artifactId>querydsl-jpa</artifactId>
-			<version>${querydsl.version}</version>
-			<classifier>jakarta</classifier>
 		</dependency>
 		<!-- Fine QueryDsl -->
-		<dependency>
-			<groupId>com.google.inject.extensions</groupId>
-			<artifactId>guice-assistedinject</artifactId>
-			<version>5.1.0</version>
-		</dependency>
 		<dependency>
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-email</artifactId>

@@ -203,7 +203,7 @@ public class CompetenceDao extends DaoBase<Competence> {
       condition.and(competence.person.eq(person.get()));
     }
     final Integer result =
-        getQueryFactory().select(competence.valueApproved.sum())
+        getQueryFactory().select(competence.valueApproved.sumAggregate())
             .from(competence)
             .where(condition.and(competence.year.eq(year)
                 .and(competence.competenceCode.in(codeList))))
