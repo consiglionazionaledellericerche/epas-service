@@ -47,7 +47,9 @@ import lombok.ToString;
 @NoArgsConstructor(access = AccessLevel.PACKAGE)
 @AllArgsConstructor(access = AccessLevel.PACKAGE)
 @Data
-@EqualsAndHashCode(callSuper = true)
+// Uguaglianza delegata a BaseEntity (id): non attraversa le relazioni JPA, che
+// QueryDSL 7 invocherebbe deduplicando i risultati dei fetchJoin.
+@EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 @Builder
 @ToString
 @Entity

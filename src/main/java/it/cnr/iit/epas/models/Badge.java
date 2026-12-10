@@ -38,7 +38,9 @@ import org.hibernate.envers.Audited;
 @Setter
 @Entity
 @Audited
-@EqualsAndHashCode(exclude = { "badgeReader" }, callSuper = true)
+// Uguaglianza delegata a BaseEntity (id): non attraversa le relazioni JPA, che
+// QueryDSL 7 invocherebbe deduplicando i risultati dei fetchJoin.
+@EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 @Table(name = "badges", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"badge_reader_id", "code"})})
 public class Badge extends BaseEntity {
