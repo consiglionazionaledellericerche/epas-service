@@ -27,7 +27,6 @@ import java.util.ArrayList;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.dbunit.DatabaseUnitException;
-import org.dbunit.dataset.DataSetException;
 import org.dbunit.dataset.IDataSet;
 import org.dbunit.dataset.xml.FlatXmlDataSetBuilder;
 import org.dbunit.ext.h2.H2Connection;
@@ -59,17 +58,14 @@ class Startup implements ApplicationRunner {
     }
 
     @Override
-    public void execute(Connection connection) {
+    public void execute(Connection connection) throws SQLException {
       try {
         IDataSet dataSet = new FlatXmlDataSetBuilder()
             .setColumnSensing(true).build(url);
         operation.execute(new H2Connection(connection, ""), dataSet);
-      } catch (DataSetException dse) {
-        dse.printStackTrace();
-      } catch (DatabaseUnitException due) {
-        due.printStackTrace();
-      } catch (SQLException sqle) {
-        sqle.printStackTrace();
+      } catch (DatabaseUnitException e) {
+        // Un import fallito deve fermare i test, non lasciarli girare con dati incompleti.
+        throw new IllegalStateException("Import del dataset " + url + " fallito", e);
       }
     }
   }
