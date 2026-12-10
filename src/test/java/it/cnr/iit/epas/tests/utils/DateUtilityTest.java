@@ -17,7 +17,7 @@
 
 package it.cnr.iit.epas.tests.utils;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.google.common.base.Preconditions;
 import it.cnr.iit.epas.utils.DateInterval;
