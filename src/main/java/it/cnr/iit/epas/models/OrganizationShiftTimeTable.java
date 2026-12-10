@@ -35,6 +35,7 @@ import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 
 /**
  * Nuova relazione tra timetable delle organizzazioni e sedi.
@@ -63,6 +64,10 @@ public class OrganizationShiftTimeTable extends BaseEntity {
   @Column(name = "calculation_type")
   private CalculationType calculationType;
 
+  // Il lato proprietario (ShiftType.organizaionShiftTimeTable) non è auditato: senza
+  // @NotAudited Envers 7 rifiuta la mappatura. Lo storico della collezione non era comunque
+  // registrato, quindi lo schema delle tabelle _history non cambia.
+  @NotAudited
   @OneToMany(mappedBy = "organizaionShiftTimeTable")
   private List<ShiftType> shiftTypes = new ArrayList<>();
 

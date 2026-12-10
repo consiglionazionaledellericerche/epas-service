@@ -194,6 +194,9 @@ public class Person extends PeriodModel implements IPropertiesInPeriodOwner {
   @OneToMany(mappedBy = "person", cascade = {CascadeType.REMOVE})
   private Set<PersonCompetenceCodes> personCompetenceCodes = Sets.newHashSet();
 
+  // PersonHourForOvertime non è auditata: senza @NotAudited Envers 7 rifiuta la mappatura.
+  // Il lato inverso di una OneToOne non ha colonne nelle tabelle _history.
+  @NotAudited
   @OneToOne(mappedBy = "person")
   private PersonHourForOvertime personHourForOvertime;
 
