@@ -51,6 +51,7 @@ import it.cnr.iit.epas.models.enumerate.MealTicketBehaviour;
 import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -84,7 +85,8 @@ class ConsistencyManagerUtils {
   private final ContractMonthRecapManager contractMonthRecapManager;
   private final TimeSlotManager timeSlotManager;
   private final ObjectProvider<IWrapperFactory> wrapperFactory;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
 
   /**
@@ -448,7 +450,7 @@ class ConsistencyManagerUtils {
               yearMonthToCompute, lastDayInYearMonth, otherCompensatoryRest, 
               Optional.ofNullable(timeVariationList));
 
-      emp.getObject().merge(recap.get());
+      em.merge(recap.get());
       contract.getValue().contractMonthRecaps.add(recap.get());
       contractDao.merge(contract.getValue());
 
@@ -489,14 +491,14 @@ class ConsistencyManagerUtils {
         cmr.buoniPastoDaInizializzazione = 0;
         cmr.remainingMealTickets = 0;
       }
-      if (emp.getObject().contains(cmr)) {
-        emp.getObject().merge(cmr);
+      if (em.contains(cmr)) {
+        em.merge(cmr);
       } else {
-        emp.getObject().persist(cmr);
+        em.persist(cmr);
       }
       //cmr.save();
       contract.getValue().contractMonthRecaps.add(cmr);
-      emp.getObject().merge(contract.getValue());
+      em.merge(contract.getValue());
       //contract.getValue().save();
       return cmr;
     }
@@ -505,10 +507,10 @@ class ConsistencyManagerUtils {
 
     ContractMonthRecap cmr = buildContractMonthRecap(contract, yearMonthToCompute);
     contract.getValue().contractMonthRecaps.add(cmr);
-    if (emp.getObject().contains(cmr)) {
-      emp.getObject().merge(cmr);
+    if (em.contains(cmr)) {
+      em.merge(cmr);
     } else {
-      emp.getObject().persist(cmr);
+      em.persist(cmr);
     }
     //cmr.save();
 
@@ -517,14 +519,14 @@ class ConsistencyManagerUtils {
     contractMonthRecapManager.computeResidualModule(cmr, Optional.<ContractMonthRecap>empty(),
         yearMonthToCompute, LocalDate.now().minusDays(1), otherCompensatoryRest, Optional.empty());
 
-    if (emp.getObject().contains(cmr)) {
-      emp.getObject().merge(cmr);
+    if (em.contains(cmr)) {
+      em.merge(cmr);
     } else {
-      emp.getObject().persist(cmr);
+      em.persist(cmr);
     }
     //cmr.save();
 
-    emp.getObject().merge(contract.getValue());
+    em.merge(contract.getValue());
     //contract.getValue().save();
     return cmr;
 

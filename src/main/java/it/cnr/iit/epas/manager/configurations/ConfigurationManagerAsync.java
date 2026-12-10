@@ -21,9 +21,9 @@ import it.cnr.iit.epas.models.Office;
 import it.cnr.iit.epas.models.Person;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
@@ -38,14 +38,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class ConfigurationManagerAsync {
 
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
   private final ConfigurationManagerUtils utils;
 
   @Inject
   ConfigurationManagerAsync(
-      ObjectProvider<EntityManager> emp,
       ConfigurationManagerUtils utils) {
-    this.emp = emp;
     this.utils = utils;
   }
 
@@ -55,7 +54,7 @@ public class ConfigurationManagerAsync {
   @Async
   public void updateConfigurations(Person owner) {
     log.debug("async updateConfigurations for {}", owner);
-    emp.getObject().merge(owner);
+    em.merge(owner);
     utils.updateConfigurations(owner);
   }
 
@@ -65,7 +64,7 @@ public class ConfigurationManagerAsync {
   @Async
   public void updateConfigurations(Office owner) {
     log.debug("async updateConfigurations for {}", owner);
-    emp.getObject().merge(owner);
+    em.merge(owner);
     utils.updateConfigurations(owner);
   }
 

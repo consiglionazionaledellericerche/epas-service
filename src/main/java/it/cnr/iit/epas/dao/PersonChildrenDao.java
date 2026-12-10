@@ -21,10 +21,7 @@ import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.Person;
 import it.cnr.iit.epas.models.PersonChildren;
 import it.cnr.iit.epas.models.QPersonChildren;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -34,11 +31,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class PersonChildrenDao extends DaoBase<PersonChildren> {
-
-  @Inject
-  PersonChildrenDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Il personChildren con id passato come parametro.

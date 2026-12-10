@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.absences.JustifiedType;
 import it.cnr.iit.epas.models.absences.QJustifiedType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -31,11 +28,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class JustifiedTypeDao extends DaoBase<JustifiedType> {
-
-  @Inject
-  JustifiedTypeDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<JustifiedType> findAll() {
     return getQueryFactory().selectFrom(QJustifiedType.justifiedType).fetch();

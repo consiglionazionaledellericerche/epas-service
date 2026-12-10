@@ -28,12 +28,9 @@ import it.cnr.iit.epas.models.QShiftCategories;
 import it.cnr.iit.epas.models.ShiftCategories;
 import it.cnr.iit.epas.models.ShiftType;
 import it.cnr.iit.epas.models.enumerate.ShiftSlot;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -44,11 +41,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class PersonShiftDayDao extends DaoBase<PersonShiftDay> {
 
-
-  @Inject
-  PersonShiftDayDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
 
   /**

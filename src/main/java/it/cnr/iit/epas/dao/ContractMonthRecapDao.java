@@ -26,13 +26,10 @@ import it.cnr.iit.epas.models.Office;
 import it.cnr.iit.epas.models.QContract;
 import it.cnr.iit.epas.models.QContractMonthRecap;
 import it.cnr.iit.epas.models.QPerson;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import org.joda.time.YearMonth;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -47,11 +44,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class ContractMonthRecapDao extends DaoBase<ContractMonthRecap> {
-
-  @Inject
-  ContractMonthRecapDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * I riepiloghi delle persone con un massimo di buoni pasto passato come parametro. TODO: il

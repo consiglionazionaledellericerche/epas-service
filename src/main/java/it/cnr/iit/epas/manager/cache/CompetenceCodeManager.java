@@ -26,7 +26,7 @@ import it.cnr.iit.epas.models.CompetenceCode;
 import it.cnr.iit.epas.models.QCompetenceCode;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import org.springframework.beans.factory.ObjectProvider;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.cache.Cache;
 import org.springframework.cache.Cache.ValueWrapper;
 import org.springframework.cache.CacheManager;
@@ -39,14 +39,16 @@ import org.springframework.stereotype.Component;
 public class CompetenceCodeManager {
 
   private final JPQLQueryFactory queryFactory;
+  @PersistenceContext
+  private EntityManager em;
   private static final String COMPETENCE_PREFIX = "comp";
   private final CacheManager cacheManager;
   private final CompetenceCodeDao competenceCodeDao;
   
   @Inject
-  CompetenceCodeManager(ObjectProvider<EntityManager> emp, CacheManager cacheManager,
+  CompetenceCodeManager(CacheManager cacheManager,
       CompetenceCodeDao competenceCodeDao) {
-    this.queryFactory = new JPAQueryFactory(emp.getObject());
+    this.queryFactory = new JPAQueryFactory(() -> em);
     this.cacheManager = cacheManager;
     this.competenceCodeDao = competenceCodeDao;
   }

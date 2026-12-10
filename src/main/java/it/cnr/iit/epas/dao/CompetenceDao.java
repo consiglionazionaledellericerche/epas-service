@@ -35,12 +35,9 @@ import it.cnr.iit.epas.models.QPersonReperibility;
 import it.cnr.iit.epas.models.QPersonReperibilityType;
 import it.cnr.iit.epas.models.QTotalOvertime;
 import it.cnr.iit.epas.models.TotalOvertime;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -49,11 +46,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CompetenceDao extends DaoBase<Competence> {
-
-  @Inject
-  CompetenceDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * La competenza con id passato come parametro.

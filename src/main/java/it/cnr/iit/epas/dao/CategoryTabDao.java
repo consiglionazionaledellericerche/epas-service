@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.absences.CategoryTab;
 import it.cnr.iit.epas.models.absences.QCategoryTab;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -31,11 +28,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CategoryTabDao extends DaoBase<CategoryTab> {
-
-  @Inject
-  CategoryTabDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<CategoryTab> findAll() {
     return getQueryFactory().selectFrom(QCategoryTab.categoryTab).fetch();

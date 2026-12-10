@@ -30,6 +30,7 @@ import it.cnr.iit.epas.models.User;
 import it.cnr.iit.epas.models.UsersRolesOffices;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import java.math.BigInteger;
 import java.security.MessageDigest;
@@ -40,7 +41,6 @@ import java.util.List;
 import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.codec.binary.Hex;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -54,15 +54,15 @@ import org.springframework.stereotype.Component;
 public class UserManager {
 
   private final UserDao userDao;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   /**
    * Construttore per l'injection.
    */
   @Inject
-  public UserManager(UserDao userDao, ObjectProvider<EntityManager> emp) {
+  public UserManager(UserDao userDao) {
     this.userDao = userDao;
-    this.emp = emp;
   }
 
   /**
@@ -80,7 +80,7 @@ public class UserManager {
 
     person.getUser().setRecoveryToken(new BigInteger(130, random).toString(32));
     person.getUser().setExpireRecoveryToken(LocalDate.now());
-    emp.getObject().persist(person.getUser());
+    em.persist(person.getUser());
     //person.getUser().save();
   }
 
@@ -170,7 +170,7 @@ public class UserManager {
         uro.setUser(user);
         uro.setOffice(office);
         uro.setRole(role);
-        emp.getObject().persist(uro);
+        em.persist(uro);
         //uro.save();
       }
     }

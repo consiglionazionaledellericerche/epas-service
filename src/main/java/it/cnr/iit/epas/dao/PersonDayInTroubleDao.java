@@ -24,12 +24,9 @@ import it.cnr.iit.epas.models.PersonDay;
 import it.cnr.iit.epas.models.PersonDayInTrouble;
 import it.cnr.iit.epas.models.QPersonDayInTrouble;
 import it.cnr.iit.epas.models.enumerate.Troubles;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -37,11 +34,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class PersonDayInTroubleDao extends DaoBase<PersonDayInTrouble> {
-
-  @Inject
-  PersonDayInTroubleDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * La lista dei trouble relativi alla persona nel periodo (opzionale) tra begin e end

@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.absences.GroupAbsenceType;
 import it.cnr.iit.epas.models.absences.QGroupAbsenceType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -34,11 +31,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class GroupAbsenceTypeDao extends DaoBase<GroupAbsenceType> {
-
-  @Inject
-  GroupAbsenceTypeDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<GroupAbsenceType> findAll() {
     return getQueryFactory().selectFrom(QGroupAbsenceType.groupAbsenceType).fetch();

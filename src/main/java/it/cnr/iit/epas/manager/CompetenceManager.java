@@ -61,6 +61,7 @@ import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
@@ -104,7 +105,8 @@ public class CompetenceManager {
   private final CompetenceManagerAsync competenceManagerAsync;
 
   private final PersonDao personDao;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
   private final Messages messages;
 
   /**
@@ -123,7 +125,7 @@ public class CompetenceManager {
       PersonDayDao personDayDao, ObjectProvider<IWrapperFactory> wrapperFactory,
       PersonDayManager personDayManager, PersonReperibilityDayDao reperibilityDao,
       PersonStampingRecapFactory stampingsRecapFactory, PersonShiftDayDao personshiftDayDao,
-      PersonDao personDao, ObjectProvider<EntityManager> emp, 
+      PersonDao personDao, 
       CompetenceManagerAsync competenceManagerAsync,
       Messages messages) {
 
@@ -137,7 +139,6 @@ public class CompetenceManager {
     this.stampingsRecapFactory = stampingsRecapFactory;
     this.personShiftDayDao = personshiftDayDao;
     this.personDao = personDao;
-    this.emp = emp;
     this.competenceManagerAsync = competenceManagerAsync;
     this.messages = messages;
   }
@@ -230,7 +231,7 @@ public class CompetenceManager {
     } catch (Exception ex) {
       return false;
     }
-    emp.getObject().persist(total);
+    em.persist(total);
     //total.save();
     return true;
 
@@ -452,7 +453,7 @@ public class CompetenceManager {
    */
   public void saveCompetence(Competence competence, Integer value) {
     competence.valueApproved = value;
-    emp.getObject().merge(competence);
+    em.merge(competence);
     //competence.save();
     log.debug("Salvata la competenza {} con il nuovo valore {}", competence, value);
   }
@@ -656,12 +657,12 @@ public class CompetenceManager {
             if (temp == null) {
               pccList.get(counter).setEndDate(null);
               pccList.get(counter).setBeginDate(date);
-              emp.getObject().merge(pccList.get(counter));
+              em.merge(pccList.get(counter));
               //pccList.get(counter).save();
             } else {
               pccList.get(counter).setBeginDate(date);
               pccList.get(counter).setEndDate(temp.getBeginDate().minusDays(1));
-              emp.getObject().merge(pccList.get(counter));
+              em.merge(pccList.get(counter));
               //pccList.get(counter).save();
             }
 
@@ -714,11 +715,11 @@ public class CompetenceManager {
       if (pcc.isPresent()) {
 
         if (pcc.get().getBeginDate().getMonth().equals(date.getMonth())) {
-          emp.getObject().remove(pcc.get());
+          em.remove(pcc.get());
           //pcc.get().delete();
         } else {
           pcc.get().setEndDate(endMonth);
-          emp.getObject().merge(pcc.get());
+          em.merge(pcc.get());
           //pcc.get().save();
         }
 
@@ -728,7 +729,7 @@ public class CompetenceManager {
                   pcc.get().getPerson(), pcc.get().getBeginDate());
           if (personShift != null) {
             personShift.setEndDate(endMonth);
-            emp.getObject().merge(personShift);
+            em.merge(personShift);
             //personShift.save();
           } else {
             log.warn("Non è presente in tabella person_shift l'utente {}", person.fullName());
@@ -758,7 +759,7 @@ public class CompetenceManager {
     psst.setJolly(jolly);
     psst.setPersonShift(person);
     psst.setEndDate(null);
-    emp.getObject().persist(psst);
+    em.persist(psst);
     //psst.save();
   }
 
@@ -775,7 +776,7 @@ public class CompetenceManager {
     rep.setPerson(person);
     rep.setStartDate(beginDate);
     rep.setPersonReperibilityType(type);
-    emp.getObject().persist(rep);
+    em.persist(rep);
     //rep.save();
   }
 
@@ -922,7 +923,7 @@ public class CompetenceManager {
       st.entranceTolerance = service.entranceTolerance;
       st.maxToleranceAllowed = service.maxToleranceAllowed;
     }
-    emp.getObject().persist(st);
+    em.persist(st);
     //st.save();
   }
 
@@ -972,7 +973,7 @@ public class CompetenceManager {
     } else {
       stt.endEveningLunchTime = null; 
     }
-    emp.getObject().persist(stt);
+    em.persist(stt);
     //stt.save();
   }
 
@@ -1027,7 +1028,7 @@ public class CompetenceManager {
       personShift.setDescription("Turni di " + person.fullName());
       personShift.setDisabled(false);
       personShift.setBeginDate(date);
-      emp.getObject().persist(personShift);
+      em.persist(personShift);
       //personShift.save();
       //TODO: capire come gestire eventuali buchi nel tempo...
       //es.: personShift abilitato a gennaio, non presente a febbraio, abilitato a marzo
@@ -1050,7 +1051,7 @@ public class CompetenceManager {
     if (dateEnd.isPresent()) {
       newPcc.setEndDate(dateEnd.get());
     }
-    emp.getObject().persist(newPcc);
+    em.persist(newPcc);
     //newPcc.save();
   }
 
@@ -1069,7 +1070,7 @@ public class CompetenceManager {
     if (endDate.isPresent()) {
       pcc.setEndDate(endDate.get());
     }
-    emp.getObject().merge(pcc);
+    em.merge(pcc);
     //pcc.save();
   }
 

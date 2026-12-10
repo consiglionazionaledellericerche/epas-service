@@ -39,14 +39,11 @@ import it.cnr.iit.epas.models.informationrequests.QServiceRequest;
 import it.cnr.iit.epas.models.informationrequests.QTeleworkRequest;
 import it.cnr.iit.epas.models.informationrequests.ServiceRequest;
 import it.cnr.iit.epas.models.informationrequests.TeleworkRequest;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -56,11 +53,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class InformationRequestDao extends DaoBase<InformationRequest> {
-
-  @Inject
-  InformationRequestDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Metodo che ritorna la lista delle richieste di flusso corrispondenti ai parametri passati.

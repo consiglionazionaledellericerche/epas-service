@@ -31,6 +31,7 @@ import it.cnr.iit.epas.models.User;
 import it.cnr.iit.epas.models.base.IPropertiesInPeriodOwner;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.List;
@@ -62,7 +63,8 @@ public class ConsistencyManager {
   private final ConsistencyManagerUtils consistencyManagerUtils;
   private final ConsistencyManagerAsync consistencyManagerAsync;
   private final ObjectProvider<IWrapperFactory> wrapperFactory;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   /**
    * Constructor for injection.
@@ -74,8 +76,7 @@ public class ConsistencyManager {
       SecureManager secureManager,
       ConsistencyManagerUtils consistencyManagerUtils,
       ConsistencyManagerAsync consistencyManagerAsync,
-      ObjectProvider<IWrapperFactory> wrapperFactory, AbsenceDao absenceDao,
-      ObjectProvider<EntityManager> emp) {
+      ObjectProvider<IWrapperFactory> wrapperFactory, AbsenceDao absenceDao) {
 
     //this.secureManager = secureManager;
     this.officeDao = officeDao;
@@ -84,7 +85,6 @@ public class ConsistencyManager {
     this.consistencyManagerUtils = consistencyManagerUtils;
     this.consistencyManagerAsync = consistencyManagerAsync;
     this.wrapperFactory = wrapperFactory;
-    this.emp = emp;
   }
 
   /**
@@ -225,8 +225,8 @@ public class ConsistencyManager {
         updatePersonRecaps(person.getId(), recomputeFrom);
       }
       //FIXME: ma servono davvero??
-      emp.getObject().flush();
-      emp.getObject().clear();
+      em.flush();
+      em.clear();
       //JPA.em().flush();
       //JPA.em().clear();
     }

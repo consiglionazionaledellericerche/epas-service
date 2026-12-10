@@ -20,12 +20,9 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.QQualification;
 import it.cnr.iit.epas.models.Qualification;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -36,11 +33,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class QualificationDao extends DaoBase<Qualification> {
-
-  @Inject
-  QualificationDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<Qualification> findAll() {
     return getQueryFactory().selectFrom(QQualification.qualification1).fetch();

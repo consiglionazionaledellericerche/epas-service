@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.absences.AbsenceTypeJustifiedBehaviour;
 import it.cnr.iit.epas.models.absences.QAbsenceTypeJustifiedBehaviour;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -32,11 +29,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class AbsenceTypeJustifiedBehaviourDao extends DaoBase<AbsenceTypeJustifiedBehaviour> {
-
-  @Inject
-  AbsenceTypeJustifiedBehaviourDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<AbsenceTypeJustifiedBehaviour> findAll() {
     return getQueryFactory()

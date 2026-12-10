@@ -20,11 +20,8 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.Institute;
 import it.cnr.iit.epas.models.QInstitute;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -35,11 +32,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class InstituteDao extends DaoBase<Institute> {
-
-  @Inject
-  InstituteDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Preleva l'istituto per id.

@@ -34,6 +34,7 @@ import it.cnr.iit.epas.models.enumerate.Troubles;
 import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -60,7 +61,8 @@ public class PersonDayInTroubleManager {
   private final PersonDayInTroubleDao personDayInTroubleDao;
   private final PersonDao personDao;
   private final ConfigurationManager configurationManager;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   /**
    * Crea il personDayInTrouble per quel giorno (se non esiste già).
@@ -97,7 +99,7 @@ public class PersonDayInTroubleManager {
 
     Iterables.removeIf(pd.getTroubles(), pdt -> {
       if (pdt.getCause() == cause) {
-        emp.getObject().remove(pdt);
+        em.remove(pdt);
         //pdt.delete();
 
         log.info("Rimosso PersonDayInTrouble {} - {} - {}",
@@ -171,7 +173,7 @@ public class PersonDayInTroubleManager {
         // Imposto il campo e-mails inviate ...
         for (PersonDayInTrouble pd : pdList) {
           pd.setEmailSent(true);
-          emp.getObject().merge(pd);
+          em.merge(pd);
           //pd.save();
         }
 

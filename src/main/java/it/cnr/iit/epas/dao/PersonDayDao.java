@@ -32,13 +32,10 @@ import it.cnr.iit.epas.models.absences.QAbsence;
 import it.cnr.iit.epas.models.absences.QAbsenceType;
 import it.cnr.iit.epas.models.enumerate.StampTypes;
 import it.cnr.iit.epas.utils.DateUtility;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -48,11 +45,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class PersonDayDao extends DaoBase<PersonDay> {
-
-  @Inject
-  PersonDayDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Il personday relativo all'id passato come parametro.

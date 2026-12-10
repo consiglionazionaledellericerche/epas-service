@@ -25,11 +25,8 @@ import it.cnr.iit.epas.models.Notification;
 import it.cnr.iit.epas.models.QNotification;
 import it.cnr.iit.epas.models.User;
 import it.cnr.iit.epas.models.enumerate.NotificationSubject;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -45,11 +42,6 @@ public class NotificationDao extends DaoBase<Notification> {
    */
   public enum NotificationFilter {
     ALL, TO_READ, ARCHIVED
-  }
-
-  @Inject
-  NotificationDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
   }
 
   private JPQLQuery<Notification> notifications(User operator, Optional<String> message,

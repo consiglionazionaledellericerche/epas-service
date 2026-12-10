@@ -20,12 +20,9 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.QShiftType;
 import it.cnr.iit.epas.models.ShiftType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -33,11 +30,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class ShiftTypeDao extends DaoBase<ShiftType> {
-
-  @Inject
-  ShiftTypeDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<ShiftType> findAll() {
     return getQueryFactory().selectFrom(QShiftType.shiftType).fetch();

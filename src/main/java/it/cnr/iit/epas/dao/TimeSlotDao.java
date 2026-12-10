@@ -27,11 +27,9 @@ import it.cnr.iit.epas.models.TimeSlot;
 import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -43,8 +41,7 @@ public class TimeSlotDao extends DaoBase<TimeSlot> {
   private ContractDao contractDao;
   
   @Inject
-  TimeSlotDao(ObjectProvider<EntityManager> emp, ContractDao contractDao) {
-    super(emp);
+  TimeSlotDao(ContractDao contractDao) {
     this.contractDao = contractDao;
   }
 

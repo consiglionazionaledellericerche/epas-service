@@ -27,13 +27,10 @@ import it.cnr.iit.epas.models.PersonReperibilityType;
 import it.cnr.iit.epas.models.QPersonReperibility;
 import it.cnr.iit.epas.models.QPersonReperibilityDay;
 import it.cnr.iit.epas.models.QPersonReperibilityType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -44,11 +41,6 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 public class PersonReperibilityDayDao extends DaoBase<PersonReperibilityDay> {
-
-  @Inject
-  PersonReperibilityDayDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   //*********************************************************/
   // Query DAO relative al PersonReperibilityDay.          **/

@@ -28,14 +28,11 @@ import it.cnr.iit.epas.models.Person;
 import it.cnr.iit.epas.models.absences.AbsenceType;
 import it.cnr.iit.epas.models.absences.QAbsence;
 import it.cnr.iit.epas.models.absences.QAbsenceType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -45,11 +42,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class AbsenceTypeDao extends DaoBase<AbsenceType> {
-
-  @Inject
-  AbsenceTypeDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<AbsenceType> findAll() {
     return getQueryFactory().selectFrom(QAbsenceType.absenceType).fetch();

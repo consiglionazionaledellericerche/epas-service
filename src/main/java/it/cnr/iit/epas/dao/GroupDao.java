@@ -25,12 +25,9 @@ import it.cnr.iit.epas.models.Person;
 import it.cnr.iit.epas.models.flows.Group;
 import it.cnr.iit.epas.models.flows.QAffiliation;
 import it.cnr.iit.epas.models.flows.QGroup;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -38,11 +35,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class GroupDao extends DaoBase<Group> {
-
-  @Inject
-  GroupDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Restisce il gruppo prelevare per id.

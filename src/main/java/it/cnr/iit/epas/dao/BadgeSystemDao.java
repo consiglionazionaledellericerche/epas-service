@@ -30,11 +30,8 @@ import it.cnr.iit.epas.models.Office;
 import it.cnr.iit.epas.models.QBadge;
 import it.cnr.iit.epas.models.QBadgeReader;
 import it.cnr.iit.epas.models.QBadgeSystem;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -47,11 +44,6 @@ public class BadgeSystemDao extends DaoBase<BadgeSystem> {
 
   public static final Splitter TOKEN_SPLITTER = Splitter.on(' ')
       .trimResults().omitEmptyStrings();
-
-  @Inject
-  BadgeSystemDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Ritorna il gruppo badge relativo all'id passato.

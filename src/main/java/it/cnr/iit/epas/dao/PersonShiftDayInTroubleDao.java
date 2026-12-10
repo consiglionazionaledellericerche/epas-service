@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.PersonShiftDayInTrouble;
 import it.cnr.iit.epas.models.QPersonShiftDayInTrouble;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -31,11 +28,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class PersonShiftDayInTroubleDao extends DaoBase<PersonShiftDayInTrouble> {
-
-  @Inject
-  PersonShiftDayInTroubleDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<PersonShiftDayInTrouble> findAll() {
     return getQueryFactory().selectFrom(QPersonShiftDayInTrouble.personShiftDayInTrouble).fetch();

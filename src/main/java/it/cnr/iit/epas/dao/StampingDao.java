@@ -27,13 +27,10 @@ import it.cnr.iit.epas.models.StampModificationType;
 import it.cnr.iit.epas.models.Stamping;
 import it.cnr.iit.epas.models.Stamping.WayType;
 import it.cnr.iit.epas.utils.DateUtility;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -43,11 +40,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class StampingDao extends DaoBase<Stamping> {
-
-  @Inject
-  StampingDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Ritorna la prima (eventuale) timbratura che corrisponde ai dati passati.

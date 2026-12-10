@@ -30,11 +30,8 @@ import it.cnr.iit.epas.models.QBadgeReader;
 import it.cnr.iit.epas.models.QBadgeSystem;
 import it.cnr.iit.epas.models.QUser;
 import it.cnr.iit.epas.models.User;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -46,11 +43,6 @@ import org.springframework.stereotype.Component;
 public class BadgeReaderDao extends DaoBase<BadgeReader> {
 
   public static final Splitter TOKEN_SPLITTER = Splitter.on(' ').trimResults().omitEmptyStrings();
-
-  @Inject
-  BadgeReaderDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Ritorna il lettore badge identificato dall'id passato.

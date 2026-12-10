@@ -20,10 +20,9 @@ package it.cnr.iit.epas.dao.common;
 import com.querydsl.jpa.JPQLQueryFactory;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import it.cnr.iit.epas.models.base.BaseEntity;
-import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.ObjectProvider;
 
 
 /**
@@ -34,22 +33,23 @@ import org.springframework.beans.factory.ObjectProvider;
 public abstract class DaoBase<T extends BaseEntity> {
 
   protected final JPQLQueryFactory queryFactory;
-  protected final ObjectProvider<EntityManager> emp;
 
-  @Inject
-  public DaoBase(ObjectProvider<EntityManager> emp) {
-    this.emp = emp;
-    this.queryFactory = new JPAQueryFactory(emp.getObject());
+  @PersistenceContext
+  protected EntityManager em;
+
+  public DaoBase() {
+    // em è iniettato dopo il costruttore: la query factory lo legge alla prima query.
+    this.queryFactory = new JPAQueryFactory(() -> em);
   }
 
   @Transactional
   public void persist(T object) {
-    emp.getObject().persist(object);
+    em.persist(object);
   }
 
   @Transactional
   public T merge(T object) {
-    return emp.getObject().<T>merge(object);
+    return em.<T>merge(object);
   }
 
   /**
@@ -58,7 +58,7 @@ public abstract class DaoBase<T extends BaseEntity> {
   @Transactional
   public T save(T object) {
     if (isPersistent(object)) {
-      return emp.getObject().<T>merge(object);
+      return em.<T>merge(object);
     }
     persist(object);
     return object;
@@ -66,17 +66,17 @@ public abstract class DaoBase<T extends BaseEntity> {
 
   @Transactional
   public void delete(T object) {
-    emp.getObject().remove(object);
+    em.remove(object);
   }
 
   @Transactional
   public void refresh(T object) {
-    emp.getObject().refresh(object);
+    em.refresh(object);
   }
 
   @Transactional
   public boolean isPersistent(T object) {
-    return emp.getObject().contains(object);
+    return em.contains(object);
   }
 
   protected JPQLQueryFactory getQueryFactory() {
@@ -84,6 +84,6 @@ public abstract class DaoBase<T extends BaseEntity> {
   }
 
   public EntityManager getEntityManager() {
-    return emp.getObject();
+    return em;
   }
 }

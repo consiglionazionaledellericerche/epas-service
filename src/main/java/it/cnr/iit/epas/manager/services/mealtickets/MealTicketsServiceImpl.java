@@ -38,11 +38,11 @@ import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -59,7 +59,8 @@ public class MealTicketsServiceImpl implements IMealTicketsService {
   private ConsistencyManager consistencyManager;
   private MealTicketRecapBuilder mealTicketRecapBuilder;
   private ConfigurationManager configurationManager;
-  private ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   /**
    * Costrutture.
@@ -76,8 +77,7 @@ public class MealTicketsServiceImpl implements IMealTicketsService {
       ConsistencyManager consistencyManager,
       ConfigurationManager configurationManager,
       MealTicketRecapBuilder mealTicketRecapBuilder,
-      IWrapperFactory wrapperFactory,
-      ObjectProvider<EntityManager> emp) {
+      IWrapperFactory wrapperFactory) {
 
     this.personDao = personDao;
     this.mealTicketDao = mealTicketDao;
@@ -85,7 +85,6 @@ public class MealTicketsServiceImpl implements IMealTicketsService {
     this.configurationManager = configurationManager;
     this.mealTicketRecapBuilder = mealTicketRecapBuilder;
     this.wrapperFactory = wrapperFactory;
-    this.emp = emp;
   }
 
   /**
@@ -231,7 +230,7 @@ public class MealTicketsServiceImpl implements IMealTicketsService {
       }
       ticketToChange.setContract(contract);
       ticketToChange.setDate(contract.getBeginDate());
-      emp.getObject().merge(ticketToChange);
+      em.merge(ticketToChange);
       //ticketToChange.save();
       mealTicketsTransfered++;
     }

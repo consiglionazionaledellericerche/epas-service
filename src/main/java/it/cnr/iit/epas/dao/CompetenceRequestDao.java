@@ -31,15 +31,12 @@ import it.cnr.iit.epas.models.UsersRolesOffices;
 import it.cnr.iit.epas.models.flows.CompetenceRequest;
 import it.cnr.iit.epas.models.flows.QCompetenceRequest;
 import it.cnr.iit.epas.models.flows.enumerate.CompetenceRequestType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -47,11 +44,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CompetenceRequestDao extends DaoBase<CompetenceRequest> {
-
-  @Inject
-  CompetenceRequestDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * La richieste di competenza con id passato come parametro.
