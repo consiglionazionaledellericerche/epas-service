@@ -24,6 +24,10 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.annotations.security.SecuritySchemes;
 import io.swagger.v3.oas.annotations.servers.Server;
+import org.springdoc.core.customizers.OpenApiCustomizer;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.info.BuildProperties;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
@@ -35,8 +39,7 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @OpenAPIDefinition(
-    info = @Info(title = "ePAS Service", 
-    version = "0.8.1", 
+    info = @Info(title = "ePAS Service",
     description = "ePAS Service contains all the business logic and related REST endpoints"
         + " to manage all the personnel information."),
     servers = {@Server(url = "/", description = "ePAS Service URL")}
@@ -60,5 +63,15 @@ public class OpenApiConfiguration {
 
   public static final String BEARER_AUTHENTICATION = "Bearer Authentication";
   public static final String BASIC_AUTHENTICATION = "Basic Authentication";
+
+  /**
+   * Imposta nella documentazione OpenAPI la versione dell'applicazione presa da
+   * META-INF/build-info.properties, generato dalla build Maven a partire dal pom.
+   */
+  @Bean
+  public OpenApiCustomizer versionFromBuildInfo(ObjectProvider<BuildProperties> buildProperties) {
+    return openApi -> buildProperties.ifAvailable(
+        build -> openApi.getInfo().setVersion(build.getVersion()));
+  }
 
 }
