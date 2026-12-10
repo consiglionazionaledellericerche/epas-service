@@ -42,6 +42,7 @@ import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.Optional;
+import org.hibernate.Hibernate;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -79,6 +80,12 @@ class QuerydslTransformTest {
         ImmutableSet.of(LocalDate.of(2016, 1, 4), LocalDate.of(2016, 1, 5)));
     h2AbsenceSupport.multipleAllDayInstances(person, DefaultAbsenceType.A_32,
         ImmutableSet.of(LocalDate.of(2016, 1, 7)));
+    // Fuori dal periodo richiesto e di un'altra persona: non devono essere conteggiate.
+    h2AbsenceSupport.multipleAllDayInstances(person, DefaultAbsenceType.A_31,
+        ImmutableSet.of(LocalDate.of(2015, 12, 31), LocalDate.of(2016, 2, 1)));
+    Person other = h2Examples.normalEmployee(LocalDate.of(2014, 3, 17), Optional.empty());
+    h2AbsenceSupport.multipleAllDayInstances(other, DefaultAbsenceType.A_31,
+        ImmutableSet.of(LocalDate.of(2016, 1, 4)));
 
     Map<AbsenceType, Long> result = absenceTypeDao.getAbsenceTypeInPeriod(
         person, LocalDate.of(2016, 1, 1), Optional.of(LocalDate.of(2016, 1, 31)));
@@ -98,6 +105,14 @@ class QuerydslTransformTest {
     }
     h2AbsenceSupport.getPersonDay(person, LocalDate.of(2016, 2, 3))
         .setTicketAvailable(MealTicketBehaviour.notAllowMealTicket);
+    // Fuori dal periodo richiesto e di una persona non richiesta: non devono essere conteggiati.
+    h2AbsenceSupport.getPersonDay(person, LocalDate.of(2016, 1, 31))
+        .setTicketAvailable(MealTicketBehaviour.allowMealTicket);
+    h2AbsenceSupport.getPersonDay(person, LocalDate.of(2016, 3, 1))
+        .setTicketAvailable(MealTicketBehaviour.allowMealTicket);
+    Person other = h2Examples.normalEmployee(LocalDate.of(2014, 3, 17), Optional.empty());
+    h2AbsenceSupport.getPersonDay(other, LocalDate.of(2016, 2, 1))
+        .setTicketAvailable(MealTicketBehaviour.allowMealTicket);
 
     Map<Person, Integer> result = mealTicketDao.getNumberOfMealTicketAccrued(
         ImmutableList.of(person), LocalDate.of(2016, 2, 1), LocalDate.of(2016, 2, 29));
@@ -122,11 +137,17 @@ class QuerydslTransformTest {
     entityManager.flush();
     entityManager.clear();
 
-    assertTrue(contractDao.byId(contract.getId()).isPresent());
+    Optional<Contract> byId = contractDao.byId(contract.getId());
+    assertTrue(byId.isPresent());
+    assertTrue(Hibernate.isInitialized(byId.get().getPerson()));
+    entityManager.clear();
 
     Person fetched = personDao.fetchPersonForComputation(person.getId(),
         Optional.of(LocalDate.of(2015, 1, 1)), Optional.of(LocalDate.of(2015, 12, 31)));
+    assertTrue(Hibernate.isInitialized(fetched.getContracts()));
     assertEquals(1, fetched.getContracts().size());
+    // Verificato prima di leggerla: deve arrivare dal fetchJoin, non da un caricamento lazy.
+    assertTrue(Hibernate.isInitialized(fetched.getContracts().get(0).getContractMonthRecaps()));
     // Il fetch join su bag e set duplica gli elementi della bag (comportamento già presente
     // con QueryDSL 5): qui si verifica solo che il riepilogo sia caricato.
     assertEquals(1, fetched.getContracts().get(0).getContractMonthRecaps().stream()

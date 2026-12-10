@@ -65,13 +65,21 @@ public class OpenApiConfiguration {
   public static final String BASIC_AUTHENTICATION = "Basic Authentication";
 
   /**
+   * Versione usata quando manca META-INF/build-info.properties (es. avvio da IDE senza Maven):
+   * info.version è obbligatorio nella specifica OpenAPI.
+   */
+  public static final String UNKNOWN_VERSION = "dev";
+
+  /**
    * Imposta nella documentazione OpenAPI la versione dell'applicazione presa da
    * META-INF/build-info.properties, generato dalla build Maven a partire dal pom.
    */
   @Bean
   public OpenApiCustomizer versionFromBuildInfo(ObjectProvider<BuildProperties> buildProperties) {
-    return openApi -> buildProperties.ifAvailable(
-        build -> openApi.getInfo().setVersion(build.getVersion()));
+    return openApi -> {
+      BuildProperties build = buildProperties.getIfAvailable();
+      openApi.getInfo().setVersion(build != null ? build.getVersion() : UNKNOWN_VERSION);
+    };
   }
 
 }

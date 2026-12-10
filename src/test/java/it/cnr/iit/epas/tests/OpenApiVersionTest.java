@@ -17,13 +17,19 @@
 
 package it.cnr.iit.epas.tests;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import it.cnr.iit.epas.config.OpenApiConfiguration;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.support.StaticListableBeanFactory;
 import org.springframework.boot.info.BuildProperties;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -48,5 +54,15 @@ class OpenApiVersionTest {
     mockMvc.perform(get("/v3/api-docs"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.info.version").value(buildProperties.getVersion()));
+  }
+
+  @Test
+  void apiDocsVersionFallbackWithoutBuildInfo() {
+    OpenAPI openApi = new OpenAPI().info(new Info());
+    ObjectProvider<BuildProperties> noBuildInfo =
+        new StaticListableBeanFactory().getBeanProvider(BuildProperties.class);
+    new OpenApiConfiguration().versionFromBuildInfo(noBuildInfo).customise(openApi);
+
+    assertEquals(OpenApiConfiguration.UNKNOWN_VERSION, openApi.getInfo().getVersion());
   }
 }
