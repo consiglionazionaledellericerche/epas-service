@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-11
+### Changed
+ - Passaggio a Java 25: compilazione, build di CI e immagine Docker (eclipse-temurin:25-jre)
+
+### Fixed
+ - StackOverflowError nella generazione della documentazione OpenAPI (/v3/api-docs):
+   stack dei thread portato a 2 MB nell'immagine Docker e nei test
+
 ## [0.10.0] - 2026-12-11
 ### Changed
  - Migrazione a Spring Boot 4.2 (Spring Framework 7.1, Spring Security 7.2, Hibernate 7.4,

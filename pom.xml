@@ -10,11 +10,11 @@
 	</parent>
 	<groupId>it.cnr.iit</groupId>
 	<artifactId>epas-service</artifactId>
-	<version>0.10.0</version>
+	<version>0.10.1</version>
 	<name>epas-service</name>
 	<description>Personnel Attendance System</description>
 	<properties>
-		<java.version>21</java.version>
+		<java.version>25</java.version>
 		<org.mapstruct.version>1.6.3</org.mapstruct.version>
 		<guava.version>33.4.8-jre</guava.version>
 		<drools.version>9.44.0.Final</drools.version>
@@ -23,6 +23,10 @@
 		<jib.maven-plugin.version>3.4.5</jib.maven-plugin.version>
 		<joda-time.version>2.14.0</joda-time.version>
 		<openfeign-querydsl.version>7.8.2</openfeign-querydsl.version>
+		<!-- Stack dei thread a 2 MB: la generazione di /v3/api-docs (springdoc 3) attraversa
+		     ricorsivamente il grafo delle entity e con 1 MB va in StackOverflowError -->
+		<thread.stack.size>2m</thread.stack.size>
+		<argLine>-Xss${thread.stack.size}</argLine>
 	</properties>
 	<profiles>
 		<profile>
@@ -269,10 +273,13 @@
 				<artifactId>jib-maven-plugin</artifactId>
 				<version>${jib.maven-plugin.version}</version>
 				<configuration>
-					<from><image>eclipse-temurin:21-jre@sha256:02df6e67e0d0ba516810a238629ae194e1d88cd6c75674bc74fc7030763ee0b6</image></from>
+					<from><image>eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a</image></from>
 					<container>
 						<creationTime>USE_CURRENT_TIMESTAMP</creationTime>
 						<mainClass>it.cnr.iit.epas.EpasApplication</mainClass>
+						<jvmFlags>
+							<jvmFlag>-Xss${thread.stack.size}</jvmFlag>
+						</jvmFlags>
 					</container>
 				</configuration>
 			</plugin>
