@@ -36,12 +36,9 @@ import it.cnr.iit.epas.models.ShiftCancelled;
 import it.cnr.iit.epas.models.ShiftCategories;
 import it.cnr.iit.epas.models.ShiftTimeTable;
 import it.cnr.iit.epas.models.ShiftType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -51,12 +48,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class ShiftDao extends DaoBase<PersonShift> {
-
-  @Inject
-  ShiftDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-
-  }
 
   /**
    * L'attività di turno col nome passato come parametro.

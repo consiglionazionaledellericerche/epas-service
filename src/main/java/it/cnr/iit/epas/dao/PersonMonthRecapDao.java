@@ -25,12 +25,9 @@ import it.cnr.iit.epas.models.Person;
 import it.cnr.iit.epas.models.PersonMonthRecap;
 import it.cnr.iit.epas.models.QCertificatedData;
 import it.cnr.iit.epas.models.QPersonMonthRecap;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -40,11 +37,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class PersonMonthRecapDao extends DaoBase<PersonMonthRecap> {
-
-  @Inject
-  PersonMonthRecapDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * La lista dei personMonthRecap relativi ai parametri passati.

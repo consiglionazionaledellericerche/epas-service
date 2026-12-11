@@ -39,6 +39,7 @@ import it.cnr.iit.epas.models.absences.JustifiedType.JustifiedTypeName;
 import it.cnr.iit.epas.models.dto.AbsenceToRecoverDto;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
@@ -70,7 +71,8 @@ public class PersonManager {
   private final UserManager userManager;
   private final RoleDao roleDao;
   private final PersonDao personDao;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   @Transactional
   public Person updateEppn(Person person, String eppn) {
@@ -86,7 +88,7 @@ public class PersonManager {
    */
   public boolean canPersonTakeAbsenceInShiftOrReperibility(Person person, LocalDate date) {
     Query queryReperibility =
-        emp.getObject().createQuery(
+        em.createQuery(
             "Select count(*) from PersonReperibilityDay prd where prd.date = :date "
                 + "and prd.personReperibility.person = :person");
     queryReperibility.setParameter("date", date).setParameter("person", person);
@@ -95,7 +97,7 @@ public class PersonManager {
       return false;
     }
     Query queryShift =
-        emp.getObject().createQuery(
+        em.createQuery(
             "Select count(*) from PersonShiftDay psd where psd.date = :date "
                 + "and psd.personShift.person = :person");
     queryShift.setParameter("date", date).setParameter("person", person);

@@ -23,11 +23,8 @@ import it.cnr.iit.epas.models.BadgeReader;
 import it.cnr.iit.epas.models.QZoneToZones;
 import it.cnr.iit.epas.models.Zone;
 import it.cnr.iit.epas.models.ZoneToZones;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -35,11 +32,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class ZoneDao extends DaoBase<Zone> {
-
-  @Inject
-  ZoneDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * La lista dei collegamenti tra zone che inviano timbrature allo stesso client.

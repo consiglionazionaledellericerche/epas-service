@@ -25,11 +25,8 @@ import it.cnr.iit.epas.models.BadgeSystem;
 import it.cnr.iit.epas.models.Office;
 import it.cnr.iit.epas.models.Person;
 import it.cnr.iit.epas.models.QBadge;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -37,11 +34,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class BadgeDao extends DaoBase<Badge> {
-
-  @Inject
-  BadgeDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Ritorna il badge identificato dal codice e dal badgereader.

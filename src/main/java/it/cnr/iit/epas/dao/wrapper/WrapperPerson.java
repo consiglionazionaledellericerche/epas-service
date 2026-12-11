@@ -43,6 +43,7 @@ import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
@@ -72,7 +73,8 @@ public class WrapperPerson implements IWrapperPerson {
   private final PersonMonthRecapDao personMonthRecapDao;
   private final ObjectProvider<IWrapperFactory> wrapperFactory;
   private final CompetenceDao competenceDao;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
   private final ObjectProvider<CompetenceManager> competenceManager;
 
   private List<Contract> sortedContracts;
@@ -92,7 +94,7 @@ public class WrapperPerson implements IWrapperPerson {
       PersonManager personManager,
       PersonDao personDao, PersonMonthRecapDao personMonthRecapDao,
       PersonDayDao personDayDao, CompetenceDao competenceDao,
-      ObjectProvider<IWrapperFactory> wrapperFactory, ObjectProvider<EntityManager> emp,
+      ObjectProvider<IWrapperFactory> wrapperFactory,
       ObjectProvider<CompetenceManager> competenceManager) {
     this.contractDao = contractDao;
     this.competenceManager = competenceManager;
@@ -102,7 +104,6 @@ public class WrapperPerson implements IWrapperPerson {
     this.personDayDao = personDayDao;
     this.competenceDao = competenceDao;
     this.wrapperFactory = wrapperFactory;
-    this.emp = emp;
   }
 
   @Override
@@ -408,7 +409,7 @@ public class WrapperPerson implements IWrapperPerson {
     } else {
       Competence competence = new Competence(value, code, year, month);
       competence.valueApproved = 0;
-      emp.getObject().persist(competence);
+      em.persist(competence);
       //competence.save();
       return competence;
     }

@@ -19,8 +19,6 @@ package it.cnr.iit.epas.dao;
 
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.informationrequests.TeleworkRequest;
-import jakarta.persistence.EntityManager;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -30,8 +28,4 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class TeleworkRequestDao extends DaoBase<TeleworkRequest> {
-
-  public TeleworkRequestDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 }

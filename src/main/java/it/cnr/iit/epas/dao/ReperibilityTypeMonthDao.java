@@ -26,14 +26,11 @@ import it.cnr.iit.epas.models.QPersonReperibilityType;
 import it.cnr.iit.epas.models.QReperibilityTypeMonth;
 import it.cnr.iit.epas.models.ReperibilityTypeMonth;
 import it.cnr.iit.epas.utils.DateUtility;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 
@@ -43,11 +40,6 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 public class ReperibilityTypeMonthDao extends DaoBase<ReperibilityTypeMonth> {
-
-  @Inject
-  ReperibilityTypeMonthDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Il riepilogo mensile della reperibilità, se esiste, che contiene le info.

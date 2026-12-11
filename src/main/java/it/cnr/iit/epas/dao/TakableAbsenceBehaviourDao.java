@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.absences.QTakableAbsenceBehaviour;
 import it.cnr.iit.epas.models.absences.TakableAbsenceBehaviour;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -34,11 +31,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class TakableAbsenceBehaviourDao extends DaoBase<TakableAbsenceBehaviour> {
-
-  @Inject
-  TakableAbsenceBehaviourDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public List<TakableAbsenceBehaviour> findAll() {
     return getQueryFactory().selectFrom(QTakableAbsenceBehaviour.takableAbsenceBehaviour).fetch();

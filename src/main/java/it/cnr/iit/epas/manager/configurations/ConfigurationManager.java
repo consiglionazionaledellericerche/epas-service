@@ -39,6 +39,7 @@ import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.MonthDay;
@@ -47,7 +48,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -58,6 +58,8 @@ import org.springframework.stereotype.Component;
 public class ConfigurationManager {
 
   protected final JPQLQueryFactory queryFactory;
+  @PersistenceContext
+  private EntityManager em;
   private final PersonDao personDao;
   private final OfficeDao officeDao;
   private final ConfigurationManagerUtils utils;
@@ -67,11 +69,10 @@ public class ConfigurationManager {
    * Default constructor per l'injection.
    */
   @Inject
-  ConfigurationManager(ObjectProvider<EntityManager> emp,
-      PersonDao personDao,
+  ConfigurationManager(PersonDao personDao,
       OfficeDao officeDao,
       ConfigurationManagerUtils utils, ConfigurationManagerAsync async) {
-    this.queryFactory = new JPAQueryFactory(emp.getObject());
+    this.queryFactory = new JPAQueryFactory(() -> em);
     this.personDao = personDao;
     this.officeDao = officeDao;
     this.utils = utils;

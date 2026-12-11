@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Changed
+ - Migrazione a Spring Boot 4.2 (Spring Framework 7.1, Spring Security 7.2, Hibernate 7.4,
+   Jackson 3.1, JUnit 6) e springdoc-openapi 3.2
+ - Jackson 3 configurato con le impostazioni predefinite di Jackson 2: il JSON delle API REST
+   non cambia
+ - EntityManager iniettato con @PersistenceContext invece che tramite ObjectProvider
+
+### Fixed
+ - Avvio con Tomcat: con Spring 7 i DAO creati durante l'inizializzazione del web server non
+   trovavano l'EntityManager
+
 ## [0.9.0] - 2026-12-10
 ### Changed
  - Preparazione alla migrazione a Spring Boot 4: sostituito javax.inject con jakarta.inject,

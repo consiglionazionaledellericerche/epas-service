@@ -34,8 +34,6 @@ import it.cnr.iit.epas.models.absences.QJustifiedType;
 import it.cnr.iit.epas.models.absences.definitions.DefaultGroup;
 import it.cnr.iit.epas.models.exports.FrequentAbsenceCode;
 import it.cnr.iit.epas.utils.DateUtility;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -44,7 +42,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -58,11 +55,6 @@ import org.springframework.stereotype.Component;
 public class AbsenceDao extends DaoBase<Absence> {
 
   //private final IWrapperFactory factory;
-
-  @Inject
-  AbsenceDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Preleva un'assenza tramite il suo id.

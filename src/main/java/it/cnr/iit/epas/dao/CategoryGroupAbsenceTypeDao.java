@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.absences.CategoryGroupAbsenceType;
 import it.cnr.iit.epas.models.absences.QCategoryGroupAbsenceType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -33,11 +30,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CategoryGroupAbsenceTypeDao extends DaoBase<CategoryGroupAbsenceType> {
-
-  @Inject
-  CategoryGroupAbsenceTypeDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Tutte le categorie di tipi di assenza.

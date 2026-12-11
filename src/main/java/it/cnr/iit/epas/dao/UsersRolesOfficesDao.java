@@ -31,13 +31,10 @@ import it.cnr.iit.epas.models.QUsersRolesOffices;
 import it.cnr.iit.epas.models.Role;
 import it.cnr.iit.epas.models.User;
 import it.cnr.iit.epas.models.UsersRolesOffices;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -45,11 +42,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class UsersRolesOfficesDao extends DaoBase<UsersRolesOffices> {
-
-  @Inject
-  UsersRolesOfficesDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Preleva lo UsersRolesOffices per id.

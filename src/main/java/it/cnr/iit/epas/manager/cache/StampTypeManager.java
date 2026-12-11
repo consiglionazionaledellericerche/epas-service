@@ -26,8 +26,8 @@ import it.cnr.iit.epas.models.StampModificationType;
 import it.cnr.iit.epas.models.StampModificationTypeCode;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.cache.Cache;
 import org.springframework.cache.Cache.ValueWrapper;
 import org.springframework.cache.CacheManager;
@@ -41,7 +41,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class StampTypeManager {
 
-  protected final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  protected EntityManager em;
   private final JPQLQueryFactory queryFactory;
 
   private static final String SMT_PREFIX = "smt";
@@ -51,9 +52,8 @@ public class StampTypeManager {
    * Default constructor per l'injection.
    */
   @Inject
-  StampTypeManager(ObjectProvider<EntityManager> emp, CacheManager cacheManager) {
-    this.emp = emp;
-    this.queryFactory = new JPAQueryFactory(emp.getObject());
+  StampTypeManager(CacheManager cacheManager) {
+    this.queryFactory = new JPAQueryFactory(() -> em);
     this.cacheManager = cacheManager;
   }
 
@@ -94,7 +94,7 @@ public class StampTypeManager {
     } else {
       value = (StampModificationType) valueWrapper.get();
     }
-    emp.getObject().merge(value);
+    em.merge(value);
     return value;
 
   }

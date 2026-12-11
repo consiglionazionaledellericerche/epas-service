@@ -35,15 +35,12 @@ import it.cnr.iit.epas.models.User;
 import it.cnr.iit.epas.models.enumerate.AccountRole;
 import it.cnr.iit.epas.models.enumerate.StampTypes;
 import it.cnr.iit.epas.models.enumerate.TeleworkStampTypes;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -53,11 +50,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class UserDao extends DaoBase<User> {
-
-  @Inject
-  UserDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   public static final Splitter TOKEN_SPLITTER = Splitter.on(' ').trimResults().omitEmptyStrings();
 

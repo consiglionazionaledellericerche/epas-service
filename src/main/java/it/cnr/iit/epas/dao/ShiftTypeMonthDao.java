@@ -26,13 +26,10 @@ import it.cnr.iit.epas.models.QShiftTypeMonth;
 import it.cnr.iit.epas.models.ShiftType;
 import it.cnr.iit.epas.models.ShiftTypeMonth;
 import it.cnr.iit.epas.utils.DateUtility;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -43,11 +40,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class ShiftTypeMonthDao extends DaoBase<ShiftTypeMonth> {
-
-  @Inject
-  ShiftTypeMonthDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Il riepilogo di turno mensile con id passato come parametro.

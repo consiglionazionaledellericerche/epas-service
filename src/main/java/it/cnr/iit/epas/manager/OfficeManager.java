@@ -31,13 +31,13 @@ import it.cnr.iit.epas.models.Role;
 import it.cnr.iit.epas.models.User;
 import it.cnr.iit.epas.models.UsersRolesOffices;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -54,7 +54,8 @@ public class OfficeManager {
   private final ConfigurationManager configurationManager;
   private final PeriodManager periodManager;
   private final OfficeDao officeDao;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   /**
    * True se il permesso sull'ufficio viene creato, false se è esistente.
@@ -72,7 +73,7 @@ public class OfficeManager {
       newUro.setUser(user);
       newUro.setOffice(office);
       newUro.role = role;
-      emp.getObject().persist(newUro);
+      em.persist(newUro);
       //newUro.save();
       return true;
     }

@@ -34,6 +34,7 @@ import it.cnr.iit.epas.models.base.IPropertyInPeriod;
 import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.Comparator;
@@ -43,7 +44,6 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -57,7 +57,8 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class PeriodManager {
 
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
   private final ContractDao contractDao;
   private final PersonDao personDao;
   private final OfficeDao officeDao;
@@ -103,7 +104,7 @@ public class PeriodManager {
 
     var owner = propertyInPeriod.getOwner();
     
-    if (!emp.getObject().contains(owner)) {
+    if (!em.contains(owner)) {
       if (owner instanceof Office) {
         owner = officeDao.byId(((Office) owner).getId()).get();
       } else if (owner instanceof Person) {
@@ -205,21 +206,21 @@ public class PeriodManager {
 
     if (persist) {
       for (IPropertyInPeriod periodRemoved : toRemove) {
-        emp.getObject().remove(periodRemoved);
+        em.remove(periodRemoved);
         //periodRemoved._delete();
       }
       if (propertyInPeriod.getType().equals(EpasParam.WORKING_OFF_SITE)) {
         log.debug("...");
       }
       for (IPropertyInPeriod periodInsert : periodList) {
-        emp.getObject().persist(periodInsert);
+        em.persist(periodInsert);
         //periodInsert._save();
       }
-      emp.getObject().merge(owner);
+      em.merge(owner);
       //propertyInPeriod.getOwner()._save();
-      emp.getObject().flush();
+      em.flush();
       //JPA.em().flush();
-      emp.getObject().refresh(owner);
+      em.refresh(owner);
       //JPA.em().refresh(propertyInPeriod.getOwner());
     }
 
@@ -355,14 +356,14 @@ public class PeriodManager {
         if (DateUtility.intervalIntersection(ownerInterval, 
             new DateInterval(propertyInPeriod.getBeginDate(), propertyInPeriod.getEndDate())) 
             == null) {
-          emp.getObject().remove(propertyInPeriod);
+          em.remove(propertyInPeriod);
           //propertyInPeriod._delete();
           toRefresh = true;
         }
       }
       if (toRefresh) {
-        emp.getObject().refresh(owner);
-        emp.getObject().flush();
+        em.refresh(owner);
+        em.flush();
         //JPA.em().refresh(owner);
         //JPA.em().flush();
       }
@@ -377,7 +378,7 @@ public class PeriodManager {
       // Sistemo il primo
       IPropertyInPeriod first = periods.get(0);
       first.setBeginDate(ownerInterval.getBegin());
-      emp.getObject().merge(first);
+      em.merge(first);
       //first._save();
 
       // Sistemo l'ultimo
@@ -386,10 +387,10 @@ public class PeriodManager {
       if (DateUtility.isInfinity(last.getEndDate())) {
         last.setEndDate(null);
       }
-      emp.getObject().merge(last);
+      em.merge(last);
       //last._save();
 
-      emp.getObject().flush();
+      em.flush();
       //JPA.em().flush();
     }
   }

@@ -30,6 +30,7 @@ import it.cnr.iit.epas.models.UsersRolesOffices;
 import it.cnr.iit.epas.models.flows.Affiliation;
 import it.cnr.iit.epas.models.flows.Group;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.Collections;
@@ -41,7 +42,6 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 
 /**
@@ -61,7 +61,8 @@ public class GroupManager {
   private final UsersRolesOfficesDao uroDao;
   private final GroupDao groupDao;
 
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
 
   /**
@@ -85,7 +86,7 @@ public class GroupManager {
     uro.setUser(group.getManager().getUser());
 
     //uro.save();
-    emp.getObject().persist(uro);
+    em.persist(uro);
     log.debug("Creato ruolo {} per l'utente {}", 
         role.getName(), uro.getUser().getPerson().fullName());
   }
@@ -110,7 +111,7 @@ public class GroupManager {
             group.getManager().getUser(), role, group.getManager().getOffice());
     if (uro.isPresent()) {
       //uro.get().delete();
-      emp.getObject().remove(uro);
+      em.remove(uro);
       log.debug("Eliminato ruolo {} per l'utente {}", 
           uro.get().getRole().getName(), uro.get().getUser().getPerson().fullName());
       return true;
@@ -136,7 +137,7 @@ public class GroupManager {
     currentAffiliationsToDisable.stream().forEach(a ->  {      
       a.setEndDate(LocalDate.now());
       //a.save();
-      emp.getObject().persist(a);
+      em.persist(a);
       log.info("Disabilita associazione di {} al gruppo {}", 
           a.getPerson().getFullname(), a.getGroup().getName());
     });
@@ -147,7 +148,7 @@ public class GroupManager {
       affiliation.setGroup(group);
       affiliation.setBeginDate(LocalDate.now());
       //affiliation.save();
-      emp.getObject().persist(affiliation);
+      em.persist(affiliation);
       log.info("Inserita nuova associazione tra {} al gruppo {}", 
           person.getFullname(), group.getName());
     });

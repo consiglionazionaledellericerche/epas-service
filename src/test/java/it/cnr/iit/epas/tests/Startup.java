@@ -20,10 +20,13 @@ package it.cnr.iit.epas.tests;
 import jakarta.persistence.EntityManagerFactory;
 import java.net.URL;
 import java.sql.Connection;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.dbunit.DatabaseUnitException;
-import org.dbunit.dataset.DataSetException;
 import org.dbunit.dataset.IDataSet;
 import org.dbunit.dataset.xml.FlatXmlDataSetBuilder;
 import org.dbunit.ext.h2.H2Connection;
@@ -55,17 +58,14 @@ class Startup implements ApplicationRunner {
     }
 
     @Override
-    public void execute(Connection connection) {
+    public void execute(Connection connection) throws SQLException {
       try {
         IDataSet dataSet = new FlatXmlDataSetBuilder()
             .setColumnSensing(true).build(url);
         operation.execute(new H2Connection(connection, ""), dataSet);
-      } catch (DataSetException dse) {
-        dse.printStackTrace();
-      } catch (DatabaseUnitException due) {
-        due.printStackTrace();
-      } catch (SQLException sqle) {
-        sqle.printStackTrace();
+      } catch (DatabaseUnitException e) {
+        // Un import fallito deve fermare i test, non lasciarli girare con dati incompleti.
+        throw new IllegalStateException("Import del dataset " + url + " fallito", e);
       }
     }
   }
@@ -74,6 +74,9 @@ class Startup implements ApplicationRunner {
   public void run(ApplicationArguments args) throws Exception {
     log.info("Inizializzazione del db per i test");
     Session session = (Session) entityManagerFactory.createEntityManager().getDelegate();
+
+    // Hibernate 7 genera le colonne @Version come NOT NULL, ma i dataset XML non le valorizzano.
+    session.doWork(Startup::defaultVersionToZero);
 
     session.doWork(
         new DatasetImport(
@@ -116,6 +119,23 @@ class Startup implements ApplicationRunner {
             new ClassPathResource("data/lucchesi-login-logout.xml").getURL()));
 
     log.info("Terminato inserimento dati nel db di test");
+  }
+
+  private static void defaultVersionToZero(Connection connection) throws SQLException {
+    List<String> tables = new ArrayList<>();
+    try (Statement statement = connection.createStatement();
+        ResultSet rs = statement.executeQuery("SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS "
+            + "WHERE TABLE_SCHEMA = 'PUBLIC' AND COLUMN_NAME = 'VERSION'")) {
+      while (rs.next()) {
+        tables.add(rs.getString(1));
+      }
+    }
+    try (Statement statement = connection.createStatement()) {
+      for (String table : tables) {
+        statement.execute(
+            String.format("ALTER TABLE \"%s\" ALTER COLUMN \"VERSION\" SET DEFAULT 0", table));
+      }
+    }
   }
 
 }

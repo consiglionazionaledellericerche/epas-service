@@ -41,9 +41,9 @@ public class ControllerExceptionHandler {
   }
 
   @ExceptionHandler(InvalidOperationOnCurrentStateException.class)
-  @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
+  @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
   public ResponseEntity<String> handleInvalidOperationOnCurrentState(RuntimeException ex) {
-    return new ResponseEntity<>(ex.getMessage(), HttpStatus.UNPROCESSABLE_ENTITY);
+    return new ResponseEntity<>(ex.getMessage(), HttpStatus.UNPROCESSABLE_CONTENT);
   }
 
   @ExceptionHandler(ValidationException.class)

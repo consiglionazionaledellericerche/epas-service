@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.QRole;
 import it.cnr.iit.epas.models.Role;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -33,11 +30,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class RoleDao extends DaoBase<Role> {
-
-  @Inject
-  RoleDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Il ruolo identificato dall'id passato come parametro.

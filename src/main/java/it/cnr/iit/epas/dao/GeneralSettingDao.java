@@ -24,10 +24,8 @@ import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.GeneralSetting;
 import it.cnr.iit.epas.models.QGeneralSetting;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -44,8 +42,7 @@ public class GeneralSettingDao extends DaoBase<GeneralSetting> {
   private static final String cacheKey = "gs";
   
   @Inject
-  GeneralSettingDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
+  GeneralSettingDao() {
     this.generalSettingCache = CacheBuilder.newBuilder().build(
         new CacheLoader<String, GeneralSetting>() {
           public GeneralSetting load(String key) {

@@ -20,13 +20,13 @@ package it.cnr.iit.epas.dao.history;
 import com.google.common.collect.FluentIterable;
 import it.cnr.iit.epas.models.Stamping;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.val;
 import org.hibernate.envers.AuditReaderFactory;
 import org.hibernate.envers.query.AuditEntity;
 import org.hibernate.envers.query.AuditQuery;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 
@@ -39,7 +39,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class StampingHistoryDao {
 
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   /**
    * La lista delle revisioni sulla timbratura con id passato.
@@ -49,7 +50,7 @@ public class StampingHistoryDao {
    */
   @SuppressWarnings("unchecked")
   public List<HistoryValue<Stamping>> stampings(long stampingId) {
-    val auditReader = AuditReaderFactory.get(emp.getObject());
+    val auditReader = AuditReaderFactory.get(em);
     final AuditQuery query = auditReader.createQuery()
             .forRevisionsOfEntity(Stamping.class, false, true)
             .add(AuditEntity.id().eq(stampingId))

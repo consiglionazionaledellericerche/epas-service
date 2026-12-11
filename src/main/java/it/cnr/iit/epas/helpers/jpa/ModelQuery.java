@@ -25,8 +25,8 @@ import com.querydsl.jpa.JPQLQueryFactory;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import it.cnr.iit.epas.models.base.BaseEntity;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -39,11 +39,11 @@ import org.springframework.stereotype.Component;
 public class ModelQuery {
 
   protected final JPQLQueryFactory queryFactory;
-  protected final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  protected EntityManager em;
 
-  public ModelQuery(ObjectProvider<EntityManager> emp) {
-    this.emp = emp;
-    this.queryFactory = new JPAQueryFactory(emp.getObject());
+  public ModelQuery() {
+    this.queryFactory = new JPAQueryFactory(() -> em);
   }
 
   public JPQLQuery<?> createQuery() {
@@ -60,7 +60,7 @@ public class ModelQuery {
   }
 
   public boolean isPersistent(BaseEntity model) {
-    return emp.getObject().contains(model);
+    return em.contains(model);
   }
 
   public boolean isNotEmpty(BaseEntity model) {
@@ -82,7 +82,7 @@ public class ModelQuery {
    * @return la funzione per ottenere un oggetto via em.find().
    */
   public <T extends BaseEntity> Function<Integer, T> jpaFind(final Class<T> model) {
-    return id -> emp.getObject().find(model, id);
+    return id -> em.find(model, id);
   }
 
   /**

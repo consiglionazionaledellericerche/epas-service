@@ -32,13 +32,11 @@ import it.cnr.iit.epas.models.dto.HorizontalWorkingTime;
 import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import lombok.val;
 import org.joda.time.DateTimeConstants;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -52,13 +50,12 @@ public class WorkingTimeTypeDao extends DaoBase<WorkingTimeType> {
   private final ContractDao contractDao;
 
   @Inject
-  WorkingTimeTypeDao(ObjectProvider<EntityManager> emp, ContractDao contractDao) {
-    super(emp);
+  WorkingTimeTypeDao(ContractDao contractDao) {
     this.contractDao = contractDao;
   }
 
   public WorkingTimeTypeDay merge(WorkingTimeTypeDay wttd) {
-    return emp.getObject().merge(wttd);
+    return em.merge(wttd);
   }
 
   /**
@@ -205,7 +202,7 @@ public class WorkingTimeTypeDao extends DaoBase<WorkingTimeType> {
     wtt.setDisabled(false);
     wtt.setExternalId(pattern.getExternalId());
     wtt.setEnableAdjustmentForQuantity(pattern.isReproportionAbsenceCodesEnabled());
-    emp.getObject().persist(wtt);
+    em.persist(wtt);
     //wtt.save();
     
     for (int i = 0; i < DateTimeConstants.DAYS_PER_WEEK; i++) {
@@ -239,7 +236,7 @@ public class WorkingTimeTypeDao extends DaoBase<WorkingTimeType> {
       }
 
       wttd.workingTimeType = wtt;
-      emp.getObject().persist(wttd);
+      em.persist(wttd);
       //wttd.save();
     }
     return wtt;

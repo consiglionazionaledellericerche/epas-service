@@ -20,10 +20,7 @@ package it.cnr.iit.epas.dao;
 import it.cnr.iit.epas.dao.common.DaoBase;
 import it.cnr.iit.epas.models.flows.CompetenceRequestEvent;
 import it.cnr.iit.epas.models.flows.QCompetenceRequestEvent;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -31,11 +28,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CompetenceRequestEventDao extends DaoBase<CompetenceRequestEvent> {
-
-  @Inject
-  CompetenceRequestEventDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Ritorna il CompetenceRequestEvent identificato dall'id passato come parametro.

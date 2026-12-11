@@ -53,6 +53,7 @@ import it.cnr.iit.epas.models.enumerate.StampTypes;
 import it.cnr.iit.epas.models.enumerate.Troubles;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -66,7 +67,6 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -85,7 +85,8 @@ public class PersonDayManager {
   private final WorkingTimeTypeDao workingTimeTypeDao;
   private final ZoneDao zoneDao;
   private final AbsenceComponentDao absenceComponentDao;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   public PersonDayDao getPersonDayDao() {
     return personDayDao;
@@ -813,7 +814,7 @@ public class PersonDayManager {
             absence.justifiedMinutes = absence.justifiedMinutes - decurted;
             recompute = true;
             if (!exitingNow.isPresent()) {
-              emp.getObject().merge(absence);
+              em.merge(absence);
               //absence.save();
             }
           }
@@ -1487,7 +1488,7 @@ public class PersonDayManager {
     PersonDay personDay = new PersonDay(person, date);
     // FIXME cosa ci fa l'informazione della festività in questo metodo?
     personDay.setHoliday(isHoliday(person, date));
-    emp.getObject().persist(personDay);
+    em.persist(personDay);
     //personDay.create();
     return personDay;
   }

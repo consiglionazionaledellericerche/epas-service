@@ -36,6 +36,7 @@ import it.cnr.iit.epas.models.enumerate.VacationCode;
 import it.cnr.iit.epas.utils.DateInterval;
 import it.cnr.iit.epas.utils.DateUtility;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -65,7 +66,8 @@ public class ContractManager {
   private final PersonDayInTroubleManager personDayInTroubleManager;
   private final WorkingTimeTypeDao workingTimeTypeDao;
   private final ContractDao contractDao;
-  private final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  private EntityManager em;
 
   /**
    * Check di contratto valido con gli altri contratti della persona.
@@ -149,12 +151,12 @@ public class ContractManager {
           + "preesistenti");
       return false;
     }
-    emp.getObject().persist(contract);
+    em.persist(contract);
     //contract.save();
 
     contract.vacationPeriods.addAll(contractVacationPeriods(contract));
     for (VacationPeriod vacationPeriod : contract.getVacationPeriods()) {
-      emp.getObject().persist(vacationPeriod);
+      em.persist(vacationPeriod);
     }
 
     if (!wtt.isPresent()) {
@@ -170,7 +172,7 @@ public class ContractManager {
     cwtt.setEndDate(contract.calculatedEnd());
     cwtt.setWorkingTimeType(wtt.get());
     cwtt.setContract(contract);
-    emp.getObject().persist(cwtt);
+    em.persist(cwtt);
     //cwtt.save();
     contract.getContractWorkingTimeType().add(cwtt);
 
@@ -179,12 +181,12 @@ public class ContractManager {
     csp.setBeginDate(contract.getBeginDate());
     csp.setEndDate(contract.calculatedEnd());
     csp.fixedworkingtime = false;
-    emp.getObject().persist(csp);
+    em.persist(csp);
     //csp.save();
     contract.getContractStampProfile().add(csp);
 
     contract.setSourceDateResidual(null);
-    emp.getObject().merge(contract);
+    em.merge(contract);
     //contract.save();
 
     // FIXME: comando JPA per aggiornare la person
@@ -215,7 +217,7 @@ public class ContractManager {
     if (!isContractNotOverlapping(contract)) {
       return false;
     }
-    emp.getObject().merge(contract);
+    em.merge(contract);
     periodManager.updatePropertiesInPeriodOwner(contract);
     personDayInTroubleManager.cleanPersonDayInTrouble(contract.person);
 
@@ -248,15 +250,15 @@ public class ContractManager {
       // TODO: anche quelli sulle ferie quando ci saranno
       for (ContractMonthRecap cmr : contract.contractMonthRecaps) {
         if (!yearMonthFrom.isAfter(YearMonth.of(cmr.year, cmr.month))) {
-          if (emp.getObject().contains(cmr)) {
-            emp.getObject().remove(cmr);
+          if (em.contains(cmr)) {
+            em.remove(cmr);
           }
         }
       }
       //XXX: serve?
-      emp.getObject().flush();
+      em.flush();
       //JPA.em().flush();
-      emp.getObject().refresh(contract);
+      em.refresh(contract);
       //contract.refresh();   //per aggiornare la lista contract.contractMonthRecaps
     }
 
@@ -352,7 +354,7 @@ public class ContractManager {
     if (contract.sourceRemainingMealTicket == null) {
       contract.sourceRemainingMealTicket = 0;
     }
-    emp.getObject().merge(contract);
+    em.merge(contract);
     //contract.save();
   }
 
@@ -459,7 +461,7 @@ public class ContractManager {
       recomputeRecap.initMissing = wrappedContract.initializationMissing();
       periodManager.updatePeriods(vp, true);
       contract = contractDao.getContractById(contract.getId());
-      emp.getObject().refresh(contract.getPerson());
+      em.refresh(contract.getPerson());
       //contract.person.refresh();
       if (recomputeRecap.needRecomputation) {
         recomputeContract(contract,
@@ -477,19 +479,19 @@ public class ContractManager {
   public void splitVacationPeriods(Contract actualContract) {
 
     for (VacationPeriod vp : actualContract.getVacationPeriods()) {
-      emp.getObject().remove(vp);
+      em.remove(vp);
       //vp.delete();
     }
-    emp.getObject().merge(actualContract);
+    em.merge(actualContract);
     //actualContract.save();
-    emp.getObject().flush();
+    em.flush();
     //JPA.em().flush();
-    emp.getObject().refresh(actualContract);
+    em.refresh(actualContract);
     //actualContract.refresh(); 
 
     actualContract.vacationPeriods.addAll(contractVacationPeriods(actualContract));
     for (VacationPeriod vacationPeriod : actualContract.getVacationPeriods()) {
-      emp.getObject().merge(vacationPeriod);
+      em.merge(vacationPeriod);
       //vacationPeriod.save();
     }
 

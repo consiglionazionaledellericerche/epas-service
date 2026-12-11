@@ -27,12 +27,12 @@ import it.cnr.iit.epas.models.base.QRevision;
 import it.cnr.iit.epas.models.base.Revision;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
 import org.hibernate.envers.AuditReaderFactory;
 import org.hibernate.envers.query.AuditEntity;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -42,13 +42,13 @@ import org.springframework.stereotype.Component;
 @Component
 public class HistoricalDao {
 
-  protected final ObjectProvider<EntityManager> emp;
+  @PersistenceContext
+  protected EntityManager em;
   private final JPQLQueryFactory queryFactory;
 
   @Inject
-  HistoricalDao(ObjectProvider<EntityManager> emp) {
-    this.emp = emp;
-    this.queryFactory = new JPAQueryFactory(emp.getObject());
+  HistoricalDao() {
+    this.queryFactory = new JPAQueryFactory(() -> em);
 
   }
 
@@ -77,9 +77,9 @@ public class HistoricalDao {
    */
   @Deprecated
   public <T extends BaseEntity> T valueAtRevision(Class<T> cls, long id, int revisionId) {
-    val auditReader = AuditReaderFactory.get(emp.getObject());
+    val auditReader = AuditReaderFactory.get(em);
 
-    final T current = Verify.verifyNotNull(emp.getObject().find(cls, id));
+    final T current = Verify.verifyNotNull(em.find(cls, id));
     final T history = cls.cast(auditReader.createQuery()
         .forEntitiesAtRevision(cls, revisionId)
         .add(AuditEntity.id().eq(current.getId()))
@@ -118,7 +118,7 @@ public class HistoricalDao {
    */
   @SuppressWarnings("unchecked")
   public List<HistoryValue<?>> lastRevisionsOf(Class<? extends BaseEntity> cls, long id) {
-    val auditReader = AuditReaderFactory.get(emp.getObject());
+    val auditReader = AuditReaderFactory.get(em);
     return FluentIterable.from(auditReader.createQuery()
         .forRevisionsOfEntity(cls, false, true)
         .add(AuditEntity.id().eq(id))
@@ -136,7 +136,7 @@ public class HistoricalDao {
    * @return la versione precedente del istanza individuata da cls e id.
    */
   public <T extends BaseEntity> T previousRevisionOf(Class<T> cls, long id) {
-    val auditReader = AuditReaderFactory.get(emp.getObject());
+    val auditReader = AuditReaderFactory.get(em);
     final Integer currentRevision = (Integer) auditReader.createQuery()
         .forRevisionsOfEntity(cls, false, true)
         .add(AuditEntity.id().eq(id))
@@ -161,6 +161,6 @@ public class HistoricalDao {
   }
 
   public Boolean isPersistent(BaseEntity entity) {
-    return emp.getObject().contains(entity);
+    return em.contains(entity);
   }
 }

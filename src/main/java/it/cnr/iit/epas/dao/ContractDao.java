@@ -32,13 +32,11 @@ import it.cnr.iit.epas.models.QContractStampProfile;
 import it.cnr.iit.epas.models.QContractWorkingTimeType;
 import it.cnr.iit.epas.models.WorkingTimeType;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -55,9 +53,7 @@ public class ContractDao extends DaoBase<Contract> {
   private final PersonDao personDao;
 
   @Inject
-  ContractDao(ObjectProvider<EntityManager> emp,
-      PersonDao personDao) {
-    super(emp);
+  ContractDao(PersonDao personDao) {
     //this.factory = factory;
     this.personDao = personDao;
   }

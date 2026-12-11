@@ -22,10 +22,7 @@ import it.cnr.iit.epas.models.Certification;
 import it.cnr.iit.epas.models.Person;
 import it.cnr.iit.epas.models.QCertification;
 import it.cnr.iit.epas.models.enumerate.CertificationType;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.util.List;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -35,11 +32,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CertificationDao extends DaoBase<Certification> {
-
-  @Inject
-  CertificationDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Ritorna la lista di certificazioni della persona nell'anno/mese.

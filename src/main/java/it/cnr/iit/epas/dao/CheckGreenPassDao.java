@@ -24,12 +24,9 @@ import it.cnr.iit.epas.models.Office;
 import it.cnr.iit.epas.models.Person;
 import it.cnr.iit.epas.models.QCheckGreenPass;
 import it.cnr.iit.epas.models.QPerson;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Component;
 
 /**
@@ -40,11 +37,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class CheckGreenPassDao extends DaoBase<CheckGreenPass> {
-
-  @Inject
-  CheckGreenPassDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
   
   /**
    * Ritorna la lista dei sorteggiati per la data passata come parametro.

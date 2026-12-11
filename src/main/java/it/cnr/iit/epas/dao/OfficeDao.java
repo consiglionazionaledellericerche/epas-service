@@ -33,14 +33,11 @@ import it.cnr.iit.epas.models.QOffice;
 import it.cnr.iit.epas.models.QUsersRolesOffices;
 import it.cnr.iit.epas.models.Role;
 import it.cnr.iit.epas.models.User;
-import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import lombok.val;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
@@ -55,11 +52,6 @@ public class OfficeDao extends DaoBase<Office> {
 
   public static final Splitter TOKEN_SPLITTER = Splitter.on(' ')
       .trimResults().omitEmptyStrings();
-
-  @Autowired
-  OfficeDao(ObjectProvider<EntityManager> emp) {
-    super(emp);
-  }
 
   /**
    * Cerca un ufficio per id, code o codeId, in questo ordine.
