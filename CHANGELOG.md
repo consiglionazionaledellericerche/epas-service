@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.10.0] - 2026-12-11
 ### Changed
  - Migrazione a Spring Boot 4.2 (Spring Framework 7.1, Spring Security 7.2, Hibernate 7.4,
    Jackson 3.1, JUnit 6) e springdoc-openapi 3.2
